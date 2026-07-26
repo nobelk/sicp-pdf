@@ -7,18 +7,18 @@ DIR := $(shell pwd)
 all: sicp.pdf
 
 sicp.pdf: sicp.tex exercises.tex figures.tex coverpage.pdf ${FIG}
-	latexmk -pdflatex="xelatex %O %S" -pdf -dvi- -ps- $<; \
+	latexmk -pdflatex="xelatex %O %S" -pdf -dvi- -ps- $< && \
 	mv sicp.pdf ..
 
-sicp.tex: sicp.texi preamble.tex postamble.tex texi-to-latex.pl
-	./texi-to-latex.pl $<
+sicp.tex: sicp.texi preamble.tex postamble.tex texi-to-latex.rb
+	./texi-to-latex.rb $<
 
 exercises.tex figures.tex: ex-fig-ref.pl
-	./ex-fig-ref.pl -e > exercises.tex; \
+	./ex-fig-ref.pl -e > exercises.tex && \
 	./ex-fig-ref.pl -f > figures.tex
 
 %.pdf: %.svg
-	inkscape -f ${DIR}/$< -C -A ${DIR}/$@
+	inkscape ${DIR}/$< --export-area-page --export-type=pdf --export-filename=${DIR}/$@
 
 clean:
 	latexmk -CA

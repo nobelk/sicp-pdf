@@ -19,5 +19,6 @@ fig/icons/*_chess_queen.pdf
 coverpage.pdf
 sicp.tex
 sicp.fdb_latexmk
+sicp.fls
 exercises.tex
 figures.tex
