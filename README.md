@@ -41,11 +41,13 @@ The look of the book is separable from its content. `src/sicp-style.tex` is the 
 \begin{document}
 ```
 
-`src/example.tex` is a short book that does exactly this. Build it with:
+`src/example.tex` is a short book that does exactly this. It is not part of `make`; build it by hand from inside `src`:
 
 ```bash
 $ xelatex example && makeindex example && xelatex example
 ```
+
+The second pass resolves the table of contents, the cross references and the index. The result, `src/example.pdf`, is a build product and is not committed — like `sicp.tex`, `coverpage.pdf` and the figure PDFs, it is listed in `src/.gitignore`. Regenerating it takes a couple of seconds.
 
 It needs XeLaTeX and the same three OpenType fonts as the book itself.
 
