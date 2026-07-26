@@ -1,0 +1,3 @@
+# macOS Finder metadata. Written into any directory the Finder visits, so it
+# is matched at every level rather than only at the repo root.
+.DS_Store

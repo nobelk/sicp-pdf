@@ -27,6 +27,9 @@ make clean-all  # also removes generated .tex files and every SVG-derived PDF
 ./survey.rb sicp.texi   # report frequency of each Texinfo command in the source
 ./difftest.sh           # converter output: Ruby port vs Perl oracle, synthetic inputs
 ./clitest.sh            # option parsing and output-filename derivation
+
+# the reusable-style demo, deliberately NOT a make target:
+xelatex example && makeindex example && xelatex example
 ```
 
 No linters or CI. The two `*test.sh` harnesses are the only automated checks; beyond them,
@@ -90,9 +93,13 @@ ex-fig-ref.pl ─→ exercises.tex, figures.tex ──┼─ latexmk/xelatex ─
 fig/*/*.svg, coverpage.svg ─ inkscape ─→ *.pdf┘
 ```
 
-`sicp.tex`, `exercises.tex`, `figures.tex`, `coverpage.pdf`, and all `fig/**/Fig*.pdf` are **generated
-and gitignored**. Never hand-edit them — every `make` overwrites `sicp.tex` wholesale. Edit
-`sicp.texi` (content) or `preamble.tex` (style) instead.
+`sicp.tex`, `exercises.tex`, `figures.tex`, `coverpage.pdf`, `example.pdf`, and all `fig/**/Fig*.pdf`
+are **generated and gitignored**. Never hand-edit them — every `make` overwrites `sicp.tex`
+wholesale. Edit `sicp.texi` (content) or `preamble.tex` (style) instead.
+
+`sicp-style.tex` and `example.tex` sit outside this graph entirely: nothing in `make` reads or
+produces them, and the book does not depend on them. They are a standalone path for reusing the
+design in some other document.
 
 ## `sicp.texi` is a Texinfo/LaTeX hybrid
 
@@ -152,7 +159,10 @@ Purpose-built for `sicp.texi`; it is not a general Texinfo converter. Architectu
   "fix" its quirks, or the diff stops distinguishing a fix from a regression.
 - **The `~` sentinel**: `TEXTRIGGER = '~'` wraps generated LaTeX inside Scheme listings, pairing with
   `escapechar=~` in `preamble.tex`'s `\lstset`. It is how markup escapes `lstlisting` verbatim mode.
-  Changing one without the other silently corrupts every code block.
+  Changing one without the other silently corrupts every code block. Note the asymmetry with
+  `sicp-style.tex`, which drops `escapechar` on purpose: it is required in `preamble.tex` because the
+  converter emits the sentinel, and harmful in a general-purpose style because it makes a literal `~`
+  in someone's prose switch into LaTeX mode. Do not "reconcile" the two.
 
 ## `ex-fig-ref.pl` — hardcoded counts
 
@@ -172,6 +182,14 @@ to nonexistent labels (`\hyperref[Exercise 2.98]`).
 - Scheme syntax highlighting is a `listings` config with explicit keyword/builtin lists; the quoted
   variants (`'lambda`, `'define`, …) are listed separately so quoted symbols aren't highlighted as
   keywords.
+- `sicp-style.tex` is `preamble.tex` repackaged for reuse in a non-SICP book, and is **generated** —
+  the font block, colours, math-delimiter fix, drop-cap settings, heading formats and Scheme keyword
+  list are copied verbatim so the two cannot drift. Change those in `preamble.tex` and regenerate;
+  do not hand-edit. It differs deliberately: no `\documentclass`/`\begin{document}`, the global
+  `\lstset` becomes `\lstdefinestyle{scheme}` so Scheme highlighting no longer leaks into every
+  listing, `escapechar=~` is dropped, and title/author/geometry/language are parameterised with
+  `\providecommand`. `example.tex` demonstrates it; build with
+  `xelatex example && makeindex example && xelatex example`.
 - `sicp.mst` is a makeindex style file (index heading format, `\dotfill` leaders) that is **not
   wired up** — nothing references it. `preamble.tex:237` calls plain `\makeindex` with no `imakeidx`
   options, and latexmk's default `makeindex %O -o %D %S` passes no `-s`. The index is therefore built
@@ -183,3 +201,7 @@ to nonexistent labels (`\hyperref[Exercise 2.98]`).
 Content (`sicp.texi`, `sicp.pdf`, `src/fig` diagrams) is CC BY-SA 4.0. The scripts
 (`texi-to-latex.rb`, `texi-to-latex.pl`, `ex-fig-ref.pl`, `survey.rb`, `difftest.sh`,
 `clitest.sh`) are GPL v3. Keep the headers intact when editing.
+
+**Unresolved:** the README lists neither `preamble.tex` nor `postamble.tex` under either licence,
+and `sicp-style.tex` derives from `preamble.tex`. Its header therefore records provenance but claims
+no licence. Do not assign one to it unilaterally — the upstream question has to be settled first.

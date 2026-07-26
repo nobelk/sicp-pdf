@@ -1,0 +1,324 @@
+% !TEX TS-program = xelatex
+% !TEX encoding = UTF-8 Unicode
+
+%=============================================================%
+%  sicp-style.tex -- the visual style of the LaTeX edition of  %
+%  SICP, packaged for reuse in an ordinary LaTeX book.         %
+%                                                              %
+%  Derived from preamble.tex. GENERATED -- see the note on     %
+%  regeneration at the foot of this file.                      %
+%=============================================================%
+
+% What this gives you
+% ===================
+% The look of sicp.pdf: Linux Libertine body text, Linux Biolinum sans
+% headings, Inconsolata LGC monospace, matching Libertine mathematics, violet
+% drop capitals and chapter numerals, dark-red hyperlinks, and a compact page.
+%
+% What it deliberately leaves out: everything that existed only to serve
+% texi-to-latex. The converter emitted \var, \code, \link, \heading, \dark and
+% \mono, and wrapped generated markup in a ~ sentinel matched by escapechar=~
+% in \lstset. Those are gone. A stray ~ in your text would otherwise silently
+% switch into LaTeX mode.
+%
+% Requirements
+% ============
+%   * XeLaTeX. fontspec and polyglossia rule out pdflatex.
+%   * Three OpenType families installed system-wide, not merely present in
+%     TeX Live: Inconsolata LGC, Linux Libertine O, Linux Biolinum O. The
+%     names carry the 'O'; the TrueType Libertine builds register under a
+%     different family name and will not satisfy these declarations.
+%     See README for download links.
+%
+% Usage
+% =====
+%   \documentclass[11pt,oneside]{book}   % 11pt and oneside are part of the look
+%   \newcommand{\sicpTitle}{My Book}     % optional overrides, before the input
+%   \newcommand{\sicpAuthor}{A. N. Author}
+%   \input{sicp-style}
+%   \begin{document}
+%   ...
+%
+% Every parameter below is set with \providecommand, so defining it yourself
+% *before* \input{sicp-style} wins. See example.tex for a working document.
+
+% Parameters
+% ==========
+% Page geometry. The default is the sicp.pdf page: 148 x 197 mm, sized for a
+% small tablet rather than for print or A4. Override for anything else, e.g.
+%   \newcommand{\sicpGeometry}{a5paper,margin=18mm}
+\providecommand{\sicpGeometry}{%
+  papersize={148mm,197mm},%
+  top=21mm,%
+  textwidth=111mm,%
+  textheight=148mm,%
+  hcentering%
+}
+
+% PDF metadata.
+\providecommand{\sicpTitle}{Untitled}
+\providecommand{\sicpAuthor}{}
+\providecommand{\sicpSubject}{}
+
+% Body language, passed to polyglossia. Set both if you change it, e.g.
+%   \newcommand{\sicpLanguage}{french}
+%   \newcommand{\sicpLanguageOptions}{}
+\providecommand{\sicpLanguage}{english}
+\providecommand{\sicpLanguageOptions}{variant=american}
+
+% Line height. 1.05 * 1.2 = 1.26, as in sicp.pdf.
+\providecommand{\sicpBaselineStretch}{1.05}
+
+\renewcommand{\baselinestretch}{\sicpBaselineStretch}
+
+% Fonts
+% =====
+% Font settings
+\usepackage[no-math]{fontspec} %-----------------------%  This exact order
+\defaultfontfeatures{%                                 %  of declarations
+  Scale=MatchLowercase, % needed here ...              %  is important for
+}                                                      %  single quotes not
+\setmonofont{Inconsolata LGC}                          %  to turn out curly
+                                                       %  ("typographic")
+\defaultfontfeatures{%                                 %  in verbatim blocks
+  Scale=MatchLowercase, % ... and here again           %  of Scheme code.
+  Mapping=tex-text,                                    %  Now the quote is
+  SmallCapsFeatures={LetterSpace=2.5,WordSpace=1.05},  %  upright and safely
+}                                                      %  copy-pasteable to
+\setmainfont{Linux Libertine O}                        %  the REPL without
+\setsansfont{Linux Biolinum O} %-----------------------%  giving errors.
+
+\usepackage{polyglossia}
+\setdefaultlanguage[\sicpLanguageOptions]{\sicpLanguage}
+\setotherlanguages{greek}
+
+% Allows '\-/' in place of '-' so long hyphenated names can break.
+\usepackage[shortcuts]{extdash}
+
+\usepackage{graphicx}
+\usepackage[dvipsnames,x11names]{xcolor}
+\usepackage{amsmath}
+
+% Libertine letters and numerals in math, with tx-style operators.
+\usepackage[libertine]{newtxmath}
+
+% Workaround to fix mismatched left and right math delimiters. Taken from:
+% http://tex.stackexchange.com/questions/63410/parentheses-differ-xelatex-fontspec-newtxmath-libertine
+\DeclareSymbolFont{parenthesis}{T1}{fxl}{m}{n}
+\DeclareMathDelimiter{(}{\mathopen}{parenthesis}{"28}{largesymbols}{"00}
+\DeclareMathDelimiter{)}{\mathclose}{parenthesis}{"29}{largesymbols}{"01}
+\DeclareMathDelimiter{[}{\mathopen}{parenthesis}{"5B}{largesymbols}{"02}
+\DeclareMathDelimiter{]}{\mathclose}{parenthesis}{"5D}{largesymbols}{"03}
+\DeclareMathDelimiter{\lbrace}{\mathopen}{parenthesis}{"7B}{largesymbols}{"08}
+\DeclareMathDelimiter{\rbrace}{\mathclose}{parenthesis}{"7D}{largesymbols}{"09}
+
+% Page geometry
+% =============
+% \expandafter is required: geometry's key parser does not expand a macro
+% given as its whole argument, and \geometry{\sicpGeometry} fails with a
+% misleading "Missing \begin{document}".
+\usepackage{geometry}
+\expandafter\geometry\expandafter{\sicpGeometry}
+\pagestyle{plain}
+
+% Index, set in footnotesize and listed in the table of contents.
+\usepackage{imakeidx}
+\usepackage[totoc,font=footnotesize]{idxlayout}
+
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{verbatim}
+\usepackage{enumerate}
+
+% Colours
+% =======
+% Hyperlink colour, used by \hypersetup below.
+\definecolor{LinkRed}{HTML}{80171F}
+
+% Document colors
+\definecolor{SchemeLight}   {HTML} {686868}
+\definecolor{SchemeSteel}   {HTML} {888888}
+\definecolor{SchemeDark}    {HTML} {262626}
+\definecolor{SchemeBlue}    {HTML} {4172A3}
+\definecolor{SchemeGreen}   {HTML} {487818}
+\definecolor{SchemeBrown}   {HTML} {A07040}
+\definecolor{SchemeRed}     {HTML} {AD4D3A}
+\definecolor{SchemeViolet}  {HTML} {7040A0}
+\definecolor{DropCapGray}   {HTML} {B8B8B8}
+\definecolor{ChapterGray}   {HTML} {C8C8C8}
+\definecolor{ChapterViolet} {HTML} {AEAECE}
+\definecolor{DropCapViolet} {HTML} {9090C0}
+
+% Drop capitals
+% =============
+\usepackage{lettrine}  % adds commands that make drop capitals
+\renewcommand{\LettrineFontHook}{\rmfamily\mdseries\color{DropCapViolet}}
+\renewcommand{\DefaultLraise}{0.00}
+\renewcommand{\DefaultLoversize}{0.02}
+\renewcommand{\DefaultLhang}{0.12}
+\setlength{\DefaultFindent}{1pt}
+\setlength{\DefaultNindent}{0em}
+
+% Small-caps helpers
+% ==================
+\newcommand{\acronym}[1]{\textsc{\fontspec[Numbers={OldStyle}]{Linux Libertine O}\MakeLowercase{#1}}}
+\newcommand{\uppersc}[1]{{\fontspec[Letters=UppercaseSmallCaps]{Linux Libertine O}#1}}
+\newcommand{\newterm}[1]{\index{#1}\emph{#1}}
+
+% Headings
+% ========
+\titleformat{\chapter}[display]
+  {\color{SchemeDark}\normalfont\sffamily\bfseries\LARGE}
+  {\filright \color{ChapterViolet}\sffamily\mdseries
+    \fontsize{6em}{0em}\selectfont
+    \oldstylenums{\thechapter}}
+  {1em}
+  {\filright}
+
+\titleformat{\section}
+{\color{SchemeDark}\normalfont\Large\sffamily\bfseries}
+{\color{DropCapViolet}\thesection}{0.8em}{}
+
+\titleformat{\subsection}
+{\color{SchemeDark}\normalfont\large\sffamily\bfseries}
+{\color{DropCapViolet}\thesubsection}{0.8em}{}
+
+\titleformat{\subsubsection}
+{\color{black}\normalfont\normalsize\sffamily\bfseries}
+{\color{DropCapViolet}\thesubsubsection}{0.8em}{}
+
+% Optional Scheme listings
+% ========================
+% A named style rather than a global \lstset, so it affects only the
+% listings that ask for it. Use \begin{scheme} ... \end{scheme}, or
+% \begin{lstlisting}[style=scheme]. Delete this block if you do not want
+% it; nothing else here depends on it.
+\lstdefinestyle{scheme}{%
+  % Scheme syntax highlighter
+    columns=fixed,
+    extendedchars=true,
+    upquote=true,
+    showstringspaces=false,
+    sensitive=false,
+    mathescape=true,
+    alsodigit={>,<,/,-,=,!,?,*},
+    alsoletter=',
+    morestring=[b]",
+    morecomment=[l];,
+    % Keyword list taken form functional.py in Pygments package:
+    morekeywords={lambda, define, if, else, cond, and, or, case,%
+      let, let*, letrec, begin, do, delay, set!, =>, quote,%
+      quasiquote, unquote, unquote-splicing, define-syntax, let-syntax,%
+      letrec-syntax, syntax-rules},
+    % If keywords are quoted, they must not be highlighted:
+    emph={'lambda, 'define, 'if, 'else, 'cond, 'and, 'or, 'case,%
+      'let, 'let*, 'letrec, 'begin, 'do, 'delay, 'set!, '=>, 'quote,%
+      'quasiquote, 'unquote, 'unquote-splicing, 'define-syntax, 'let-syntax,%
+      'letrec-syntax, 'syntax-rules},
+    emphstyle=\color{SchemeDark},
+    % Paint error red:
+    emph={[2]error},emphstyle=[2]\color{SchemeRed},%
+    % Builtins taken from functional.py:
+    emph={[3]*, +, -, /, <, <=, =, >, >=, abs, acos, angle,
+        append, apply, asin, assoc, assq, assv, atan,
+        boolean?, caaaar, caaadr, caaar, caadar, caaddr, caadr,
+        caar, cadaar, cadadr, cadar, caddar, cadddr, caddr,
+        cadr, call-with-current-continuation, call-with-input-file,
+        call-with-output-file, call-with-values, call/cc, car,
+        cdaaar, cdaadr, cdaar, cdadar, cdaddr, cdadr, cdar,
+        cddaar, cddadr, cddar, cdddar, cddddr, cdddr, cddr,
+        cdr, ceiling, char->integer, char-alphabetic?, char-ci<=?,
+        char-ci<?, char-ci=?, char-ci>=?, char-ci>?, char-downcase,
+        char-lower-case?, char-numeric?, char-ready?, char-upcase,
+        char-upper-case?, char-whitespace?, char<=?, char<?, char=?,
+        char>=?, char>?, char?, close-input-port, close-output-port,
+        complex?, cons, cos, current-input-port, current-output-port,
+        denominator, display, dynamic-wind, eof-object?, eq?,
+        equal?, eqv?, eval, even?, exact->inexact, exact?, exp,
+        expt, floor, for-each, force, gcd, imag-part,
+        inexact->exact, inexact?, input-port?, integer->char,
+        integer?, interaction-environment, lcm, length, list,
+        list->string, list->vector, list-ref, list-tail, list?,
+        load, log, magnitude, make-polar, make-rectangular,
+        make-string, make-vector, map, max, member, memq, memv,
+        min, modulo, negative?, newline, not, null-environment,
+        null?, number->string, number?, numerator, odd?,
+        open-input-file, open-output-file, output-port?, pair?,
+        peek-char, port?, positive?, procedure?, quotient,
+        rational?, rationalize, read, read-char, real-part, real?,
+        remainder, reverse, round, scheme-report-environment,
+        set-car!, set-cdr!, sin, sqrt, string, string->list,
+        string->number, string->symbol, string-append, string-ci<=?,
+        string-ci<?, string-ci=?, string-ci>=?, string-ci>?,
+        string-copy, string-fill!, string-length, string-ref,
+        string-set!, string<=?, string<?, string=?, string>=?,
+        string>?, string?, substring, symbol->string, symbol?,
+        tan, transcript-off, transcript-on, truncate, values,
+        vector, vector->list, vector-fill!, vector-length,
+        vector-ref, vector-set!, vector?, with-input-from-file,
+        with-output-to-file, write, write-char, zero?},
+    emphstyle=[3]\color{SchemeViolet},%
+    %
+    basicstyle=\color{SchemeLight}\ttfamily,
+    keywordstyle=\color{SchemeBlue}\bfseries,
+    identifierstyle=\color{SchemeDark},
+    stringstyle=\color{SchemeGreen},
+    commentstyle=\color{SchemeLight}\itshape,
+}
+\lstnewenvironment{scheme}[1][]
+  {\lstset{style=scheme,basicstyle=\ttfamily\small\color{SchemeLight},#1}}
+  {}
+
+\lstnewenvironment{smallscheme}[1][]
+  {\lstset{style=scheme,basicstyle=\ttfamily\footnotesize\color{SchemeLight},#1}}
+  {}
+
+% Hyperlinks, loaded late as hyperref prefers.
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={\sicpTitle},
+  pdfauthor={\sicpAuthor},
+  pdfsubject={\sicpSubject},
+  colorlinks=true,
+  linkcolor=LinkRed,
+  urlcolor=LinkRed,
+  citecolor=LinkRed,
+}
+
+% Numbering depth, as in sicp.pdf: subsubsections are numbered and reach the
+% table of contents.
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% Single sentence spacing.
+\frenchspacing
+
+% Writes the .idx file. Harmless if you never call \printindex.
+\makeindex
+
+%=============================================================%
+%  Regenerating                                                %
+%  ------------                                                %
+%  The font block, colour palette, math-delimiter workaround,   %
+%  drop-cap settings, heading formats and Scheme keyword list   %
+%  are lifted verbatim from preamble.tex so the two cannot      %
+%  drift. If you change those there, regenerate rather than     %
+%  hand-editing here.                                           %
+%                                                               %
+%  Differences from preamble.tex, all deliberate:               %
+%    * No \documentclass and no \begin{document}; this is a     %
+%      preamble fragment you \input.                            %
+%    * \lstset becomes \lstdefinestyle{scheme}, so the Scheme    %
+%      highlighter no longer changes every listing in the        %
+%      document. Opt in with [style=scheme] or the scheme        %
+%      environment.                                              %
+%    * escapechar=~ dropped (converter sentinel).                %
+%    * grffile dropped: an empty compatibility stub since TeX    %
+%      Live 2020, its multi-dot filename support now being in    %
+%      the kernel.                                               %
+%    * xcolor's obsolete 'usenames' option dropped.              %
+%    * pdfpages, fancyhdr and fancyvrb dropped; nothing here     %
+%      used them. Add \usepackage{fancyvrb} and                  %
+%      \VerbatimFootnotes if you need verbatim in footnotes.     %
+%    * Title, author, geometry and language parameterised.       %
+%=============================================================%
