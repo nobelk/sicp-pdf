@@ -28,6 +28,27 @@ Chances for successful compilation are increased if you have almost complete ins
 
 The converter is `texi-to-latex.rb`. The original `texi-to-latex.pl` is kept alongside it as a reference oracle — the two produce byte-identical output for `sicp.texi`, which is how the port is validated. Two harnesses, `src/difftest.sh` and `src/clitest.sh`, compare the pair on inputs `sicp.texi` does not contain; both need the Perl script present to run.
 
+Reusing the design
+------------------
+
+The look of the book is separable from its content. `src/sicp-style.tex` is the styling of `preamble.tex` repackaged as a preamble fragment for an ordinary LaTeX book, with everything specific to the Texinfo converter removed. Set the title, author, geometry and language at the top, then input it:
+
+```latex
+\documentclass[11pt,oneside]{book}
+\newcommand{\sicpTitle}{My Book}
+\newcommand{\sicpAuthor}{A. N. Author}
+\input{sicp-style}
+\begin{document}
+```
+
+`src/example.tex` is a short book that does exactly this. Build it with:
+
+```bash
+$ xelatex example && makeindex example && xelatex example
+```
+
+It needs XeLaTeX and the same three OpenType fonts as the book itself.
+
 If compilation stops with "LaTeX Error: Too many unprocessed floats.", you could try to increase the width and height of text area in [preamble](https://github.com/sarabander/sicp-pdf/blob/master/src/preamble.tex#L70-L71). Newer TeX Live or updated fonts could result in different character metrics, so that some figures no longer fit. The problem is reported in issue [#5](https://github.com/sarabander/sicp-pdf/issues/5).
 
 To clean up after the build:

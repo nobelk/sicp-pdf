@@ -1,0 +1,121 @@
+% !TEX TS-program = xelatex
+% !TEX encoding = UTF-8 Unicode
+
+%=============================================================%
+%  Minimal example of sicp-style.tex applied to an ordinary    %
+%  LaTeX book. Build with:                                     %
+%                                                              %
+%      xelatex example && makeindex example && xelatex example %
+%                                                              %
+%  The second pass resolves the table of contents, the cross   %
+%  references and the index.                                   %
+%=============================================================%
+
+% 11pt and oneside are part of the look; sicp-style assumes them.
+\documentclass[11pt,oneside]{book}
+
+% Parameters, set before the input so they win over the defaults.
+\newcommand{\sicpTitle}{An Example Book}
+\newcommand{\sicpAuthor}{A. N. Author}
+\newcommand{\sicpSubject}{a demonstration of sicp-style.tex}
+
+% Uncomment for a page size other than the 148x197 mm default:
+% \newcommand{\sicpGeometry}{a5paper,margin=18mm}
+
+\input{sicp-style}
+
+\begin{document}
+
+\frontmatter
+
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\sffamily\bfseries\Huge An Example Book\par}
+  \vspace{8mm}
+  {\Large\itshape A. N. Author\par}
+  \vfill
+  {\footnotesize Typeset with \texttt{sicp-style.tex}\par}
+\end{titlepage}
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{Setting the Scene}
+
+\lettrine[lhang=0.17]{``T}{his document} is not about Scheme, and none of it
+came from the Texinfo converter. It is an ordinary \LaTeX{} book that inputs
+\texttt{sicp\-/style.tex}, which is enough to reproduce the look of
+\emph{sicp.pdf}: the drop capital above, the violet chapter numeral, the
+sans-serif headings, and the Linux Libertine body text.
+
+The \verb|\-/| in that filename is not a typo. The \texttt{extdash} package,
+loaded by the style, makes it a hyphen that also permits a line break, which
+matters in a measure this narrow.
+
+Small capitals with old-style numerals come from \verb|\acronym|: \acronym{ASCII},
+\acronym{HTML5} and \acronym{GCD}. A \verb|\newterm| such as
+\newterm{abstraction} is emphasised and indexed in a single step.
+
+\section{Mathematics}
+
+Mathematics uses Libertine letterforms with tx-style operators, so formulae sit
+comfortably beside the body text: \( f(x) = \sum_{i=1}^{n} x_i^{2} \). The
+delimiter workaround inherited from the original preamble keeps parentheses and
+brackets matched in display style as well:
+\[
+  \left[ \frac{a + b}{2} \right]
+  \quad\text{and}\quad
+  \left\{ x \in \mathbb{R} : x > 0 \right\}.
+\]
+
+\section{Cross references and hyperlinks}
+\label{sec:refs}
+
+Internal links are dark red rather than the \LaTeX{} default blue, as in
+Section~\ref{sec:refs} on page~\pageref{sec:refs}. External links look the
+same: \url{https://example.org}.
+
+\subsection{A subsection}
+
+Numbering runs three levels deep and all three reach the table of contents.
+
+\subsubsection{A subsubsection}
+
+Filler text so the heading has something beneath it.
+
+\chapter{Optional Scheme Listings}
+
+\lettrine{T}{he style} ships the Scheme highlighter from the original preamble,
+but as a named \texttt{listings} style rather than a global setting. It
+therefore affects only the listings that ask for it, and leaves any other
+\texttt{lstlisting} in the document alone.
+
+\begin{scheme}
+(define (fact n)
+  (if (= n 0)
+      1
+      (* n (fact (- n 1)))))       ; a comment
+(display "1 2 3")
+\end{scheme}
+
+The same style is available to plain listings via \texttt{[style=scheme]}, and
+\texttt{smallscheme} sets the identical thing one size down:
+
+\begin{smallscheme}
+(define (identity x) x)
+\end{smallscheme}
+
+Note that quotation marks inside listings stay straight rather than curly, so
+code remains copy-pasteable into a \acronym{REPL}. That is a consequence of the
+declaration order in the font block, which must not be rearranged.
+
+Delete the Scheme block from \texttt{sicp-style.tex} if the document has no use
+for it; nothing else in the style depends on it.
+
+\backmatter
+
+\printindex
+
+\end{document}

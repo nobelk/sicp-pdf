@@ -172,6 +172,14 @@ to nonexistent labels (`\hyperref[Exercise 2.98]`).
 - Scheme syntax highlighting is a `listings` config with explicit keyword/builtin lists; the quoted
   variants (`'lambda`, `'define`, …) are listed separately so quoted symbols aren't highlighted as
   keywords.
+- `sicp-style.tex` is `preamble.tex` repackaged for reuse in a non-SICP book, and is **generated** —
+  the font block, colours, math-delimiter fix, drop-cap settings, heading formats and Scheme keyword
+  list are copied verbatim so the two cannot drift. Change those in `preamble.tex` and regenerate;
+  do not hand-edit. It differs deliberately: no `\documentclass`/`\begin{document}`, the global
+  `\lstset` becomes `\lstdefinestyle{scheme}` so Scheme highlighting no longer leaks into every
+  listing, `escapechar=~` is dropped, and title/author/geometry/language are parameterised with
+  `\providecommand`. `example.tex` demonstrates it; build with
+  `xelatex example && makeindex example && xelatex example`.
 - `sicp.mst` is a makeindex style file (index heading format, `\dotfill` leaders) that is **not
   wired up** — nothing references it. `preamble.tex:237` calls plain `\makeindex` with no `imakeidx`
   options, and latexmk's default `makeindex %O -o %D %S` passes no `-s`. The index is therefore built
